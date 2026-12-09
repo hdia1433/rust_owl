@@ -1,6 +1,9 @@
 use macroquad::{miniquad::conf::{Icon, Platform}, prelude::*};
 use super::App;
 
+/**
+ * Used to allow for method chaining for easier construction of the App struct.
+ */
 pub struct NewEx
 {
     windowTitle: String,
@@ -16,13 +19,16 @@ pub struct NewEx
 
 impl NewEx
 {
+    /**
+     * Constructor for the object. Sets the title, and then sets the rest of the fields to their defaults.
+     */
     pub fn new(title: &str) -> Self
     {
         Self
         {
             windowTitle: title.to_owned(),
             windowWidth: 800,
-            windowHeight: 600,
+            windowHeight: 800,
             highDpi: false,
             fullscreen: false,
             sampleCount: 1,
@@ -32,6 +38,9 @@ impl NewEx
         }
     }
 
+    /**
+     * Sets the window size using a width and height parameter.
+     */
     pub fn sWindowSize(mut self, width: i32, height: i32) -> Self
     {
         self.windowWidth = width;
@@ -39,11 +48,9 @@ impl NewEx
         self
     }
 
-    pub fn set_window_size(self, width: i32, height: i32) -> Self
-    {
-        self.sWindowSize(width, height)
-    }
-
+    /**
+     * Sets whether the window uses high dpi.
+     */
     pub fn sHighDpi(mut self, highDpi: bool) -> Self
     {
         self.highDpi = highDpi;
@@ -55,61 +62,54 @@ impl NewEx
         self.sHighDpi(highDpi)
     }
 
+    /**
+     * Sets whether the window starts in full screen.
+     */
     pub fn sFullscreen(mut self, fullscreen: bool) -> Self
     {
         self.fullscreen = fullscreen;
         self
     }
 
-    pub fn set_fullscreen(self, fullscreen: bool) -> Self
-    {
-        self.sFullscreen(fullscreen)
-    }
-
+    /**
+     * Sets the sample count for the window.
+     */
     pub fn sSampleCount(mut self, sampleCount: i32) -> Self
     {
         self.sampleCount = sampleCount;
         self
     }
 
-    pub fn set_sample_count(self, sampleCount: i32) -> Self
-    {
-        self.sSampleCount(sampleCount)
-    }
-
+    /**
+     * Sets whether the window is resizable.
+     */
     pub fn sWindowResizable(mut self, windowResizable: bool) -> Self
     {
         self.windowResizable = windowResizable;
         self
     }
 
-    pub fn set_window_resizable(self, windowResizable: bool) -> Self
-    {
-        self.sWindowResizable(windowResizable)
-    }
-
+    /**
+     * Sets the icon for the app. If no icon, supply `None` to the parameter.
+     */
     pub fn sIcon(mut self, icon: Option<Icon>) -> Self
     {
         self.icon = icon;
         self
     }
 
-    pub fn set_icon(self, icon: Option<Icon>) -> Self
-    {
-        self.sIcon(icon)
-    }
-
+    /**
+     * Sets the platform for the app.
+     */
     pub fn sPlatform(mut self, platform: Platform) -> Self
     {
         self.platform = platform;
         self
     }
 
-    pub fn set_platform(self, platform: Platform) -> Self
-    {
-        self.sPlatform(platform)
-    }
-
+    /**
+     * Creates the `App` based on the values inside of `self`
+     */
     pub fn done(self) -> App
     {
         App

@@ -1,3 +1,5 @@
+//!Holds the App struct and the data required for it to function.
+
 mod app;
 mod newEx;
 
